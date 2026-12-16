@@ -1,0 +1,30 @@
+class Solution {
+    public int[] topKFrequent(int[] nums, int k) {
+        HashMap<Integer,Integer> map = new HashMap<>();
+        for(int num:nums){
+            map.put(num,map.getOrDefault(num,0)+1);
+        }
+        PriorityQueue<Integer> minHeap = new PriorityQueue<>((a,b) -> Integer.compare(map.get(a),map.get(b)));
+        for(int num :map.keySet()){
+            minHeap.add(num);
+            if(minHeap.size()>k){
+                minHeap.poll();
+            }
+        }
+            int[] count = new int[k];
+            for(int i=0;i<k;i++){
+                count[i]=minHeap.poll();
+            }
+            return count;
+            
+        }
+       
+        
+        
+
+
+        
+       
+        
+    }
+
